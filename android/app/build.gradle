@@ -52,7 +52,8 @@ android {
 
     defaultConfig {
         applicationId "com.steamdeal.alert"
-        minSdkVersion flutter.minSdkVersion
+        // GMA 25.5.0 requires API 24+
+        minSdkVersion Math.max(flutter.minSdkVersion, 24)
         targetSdk 36
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
@@ -97,9 +98,20 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
+configurations.configureEach {
+    resolutionStrategy {
+        // v22.x sunset 2026-06-30; Play rejects bundles that still ship 22.5.0
+        force 'com.google.android.gms:play-services-ads:25.5.0'
+    }
+}
+
 dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    // Google Play 2026+ 要求 Billing Library 7+；推荐 8.x（in_app_purchase_android 0.5.0 亦依赖此版本）
+    implementation 'com.android.billingclient:billing:8.0.0'
+    // Supported GMA legacy line (v25). Replaces sunset play-services-ads:22.5.0
+    implementation 'com.google.android.gms:play-services-ads:25.5.0'
     implementation 'androidx.work:work-runtime:2.7.0'
     testImplementation 'junit:junit:4.12'
     androidTestImplementation 'androidx.test:runner:1.1.1'

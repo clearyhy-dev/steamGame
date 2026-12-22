@@ -85,7 +85,9 @@ class AppRemoteConfig {
   static bool _looksLikeSelfHosted(String url) {
     return RegExp(r'^\d{1,3}(\.\d{1,3}){3}').hasMatch(url) ||
         url.contains(':8080') ||
-        url.contains('139.180.199.42');
+        url.contains('139.180.199.42') ||
+        url.contains('sslip.io') ||
+        url.contains('nip.io');
   }
 
   static bool _looksLikeGcpRun(String url) =>

@@ -27,14 +27,5 @@ plugins {
 
 include ":app"
 
-def flutterProjectRoot = rootProject.projectDir.parentFile.toPath()
-def plugins = new Properties()
-def pluginsFile = new File(flutterProjectRoot.toFile(), '.flutter-plugins')
-if (pluginsFile.exists()) {
-    pluginsFile.withReader('UTF-8') { reader -> plugins.load(reader) }
-}
-plugins.each { name, path ->
-    def pluginDirectory = flutterProjectRoot.resolve(path).resolve('android').toFile()
-    include ":$name"
-    project(":$name").projectDir = pluginDirectory
-}
+// 插件工程由 dev.flutter.flutter-plugin-loader 依据 .flutter-plugins-dependencies 引入。
+// 旧版 .flutter-plugins 已不再随 pub get 更新，继续读取会指向过期插件目录（例如 google_mobile_ads 4.0.0 → play-services-ads 22.5.0）。

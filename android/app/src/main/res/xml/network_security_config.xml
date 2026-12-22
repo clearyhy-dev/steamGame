@@ -1,0 +1,4 @@
+<!-- release 构建禁止任何明文 HTTP，满足 Google Play 数据安全“传输中加密”要求 -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

@@ -1,0 +1,4 @@
+<!-- 仅 debug 构建放行明文 HTTP，便于连本机 10.0.2.2:8080 调试 -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
